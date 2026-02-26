@@ -1,0 +1,76 @@
+:root {
+    --color-primary-bg: #F4EDEA;
+    --color-secondary-bg: #252422;
+    --color-primary: #4392F1;
+    --color-success: #058C42;
+    --color-danger: #FE4A49;
+}
+
+html {
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary-bg) var(--color-secondary-bg);
+}
+
+.store {
+    background-color: var(--color-primary-bg);
+    color: var(--color-secondary-bg);
+
+    header.header {
+        background-color: var(--color-secondary-bg);
+        color: var(--color-primary-bg);
+    }
+
+    .payment-method {
+        @apply flex items-center justify-center;
+        border: 1px solid var(--color-gray-300);
+        background-color: var(--color-gray-200);
+        padding: calc(var(--spacing) * 2);
+        font-size: var(--text-sm);
+        line-height: var(--text-sm--line-height);
+        cursor: pointer;
+
+        &:has(input:checked) {
+            border-color: var(--color-primary);
+            outline: 2px solid var(--color-primary);
+            background-color: color-mix(in srgb, var(--color-primary), transparent 80%);
+        }
+
+        input {
+            display: none;
+        }
+    }
+
+    .wrap {
+        @apply mx-auto;
+        max-width: var(--container-7xl);
+    }
+
+    .bg-accent {
+        background-color: var(--color-primary);
+
+        &:hover {
+            background-color: color-mix(in srgb, var(--color-primary), transparent 10%);
+        }
+    }
+
+    .field {
+        input, select, textarea {
+            padding-top: calc(var(--spacing) * 5);
+            padding-bottom: calc(var(--spacing) * 1);
+
+            &::placeholder {
+                color: var(--color-gray-400);
+            }
+
+            &:placeholder-shown {
+                padding-top: calc(var(--spacing) * 3);
+                padding-bottom: calc(var(--spacing) * 3);
+
+                & + label {
+                    display: none;
+                }
+            }
+        }
+    }
+}
